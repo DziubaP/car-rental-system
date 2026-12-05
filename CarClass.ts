@@ -1,0 +1,59 @@
+
+export class Car{
+    #brand
+    #model
+    #registerNumber
+    #lenderID: number | null
+    constructor(brand: string,model: string,registerNumber: string)
+    {
+        if(typeof brand === "string" && /^[a-zA-Z]{3,}[- ]?[a-zA-Z]*$/.test(brand))
+        {
+            this.#brand = brand
+        }
+        else
+        {
+        throw new Error("Incorrect car brand!")
+        }
+
+        if(typeof model ==="string" && /^[a-zA-Z0-9]{1,}[- ]*[a-zA-Z0-9]*$/.test(model))
+        {
+            this.#model = model
+        }
+        else{
+        throw new Error("Incorrect car model")
+        }
+        Car.validateRegister(registerNumber)
+            this.#registerNumber = registerNumber
+        
+        this.#lenderID = null
+    }
+    get lenderId(): number | null {
+        return this.#lenderID
+    }
+    get registerNumber(): string {
+        return this.#registerNumber
+    }
+    static validateRegister(register:string ):void{
+        if(!(typeof register ==="string" && /^[A-Z]{2,3} [A-Z0-9]{4,5}$/.test(register)))
+            throw new Error("Incorrect register number")
+    }
+    assignLender(clientId:number ): void{
+        if(this.#lenderID === null)
+        {
+            this.#lenderID = clientId
+        }
+        else{
+            throw new Error("Car is currently rented!")
+        }
+    }
+    removeLender(): void{
+        if(this.#lenderID !== null)
+        {
+            
+            this.#lenderID = null
+        }
+        else{
+            throw new Error("Car is not rented")
+        }
+    }
+}
