@@ -1,8 +1,9 @@
 import {Car} from './CarClass'
-import { Client } from './ClientClass'
+import {Client} from './ClientClass'
 
 export class CarRental{
-    static idCounter:number = 1
+    static clientIdCounter: number = 1
+    static carIdCounter: number = 1
     clientList: Client[] = []
     carList: Car[] = []
     constructor(){
@@ -26,13 +27,14 @@ export class CarRental{
     //tworzenie/usuwanie obiektow
     newClient(name:string): Client
     {
-            const client = new Client(name,CarRental.idCounter)
-            CarRental.idCounter++
+            const client = new Client(name,CarRental.clientIdCounter)
+            CarRental.clientIdCounter++
             this.clientList.push(client)
             return client
     }
     newCar(brand: string,model: string,registerNumber: string): Car{
-        const car = new Car(brand,model,registerNumber)
+        const car = new Car(brand,model,registerNumber,CarRental.carIdCounter)
+        CarRental.carIdCounter++
         this.carList.push(car)
         return car
     }
@@ -90,11 +92,15 @@ export class CarRental{
         Car.validateRegister(registerNumber)
         return this.carList.find(car=>car.registerNumber === registerNumber)
     }
+    findCarById(id: number): Car | undefined{
+        Client.validateId(id)
+        return this.carList.find(car=>car.id === id)
+    }
     findClientById(id: number): Client | undefined{
         Client.validateId(id)
         return this.clientList.find(client=>client.id === id)
     }
-    //wyswietl listy
+    //wyswietl listy/dane
     getAvailableCars(): Car[]{
         return this.carList.filter(car=>car.lenderId === null)
     }

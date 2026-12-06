@@ -1,5 +1,5 @@
 export class Client{
-    #name
+    #name: string
     readonly id: number
     constructor(name: string,id: number){
         if(typeof name === "string" && /^[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+ [a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+$/.test(name))

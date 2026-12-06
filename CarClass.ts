@@ -1,10 +1,12 @@
 
+import { Client } from "./ClientClass"
 export class Car{
-    #brand
-    #model
-    #registerNumber
+    #brand: string
+    #model: string
+    #registerNumber: string
+    readonly id:number
     #lenderID: number | null
-    constructor(brand: string,model: string,registerNumber: string)
+    constructor(brand: string,model: string,registerNumber: string,id : number)
     {
         if(typeof brand === "string" && /^[a-zA-Z]{3,}[- ]?[a-zA-Z]*$/.test(brand))
         {
@@ -24,7 +26,8 @@ export class Car{
         }
         Car.validateRegister(registerNumber)
             this.#registerNumber = registerNumber
-        
+        Client.validateId(id)
+            this.id = id
         this.#lenderID = null
     }
     get lenderId(): number | null {
@@ -49,11 +52,17 @@ export class Car{
     removeLender(): void{
         if(this.#lenderID !== null)
         {
-            
             this.#lenderID = null
         }
         else{
             throw new Error("Car is not rented")
         }
     }
+    getCarInfo(): object{ 
+            return {
+        brand: this.#brand,
+        model: this.#model,
+        registerNumber: this.#registerNumber
+    }
+}
 }
