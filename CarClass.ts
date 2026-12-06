@@ -1,5 +1,4 @@
 
-import { Client } from "./ClientClass"
 export class Car{
     #brand: string
     #model: string
@@ -25,9 +24,9 @@ export class Car{
         throw new Error("Incorrect car model")
         }
         Car.validateRegister(registerNumber)
-            this.#registerNumber = registerNumber
-        Client.validateId(id)
-            this.id = id
+        this.#registerNumber = registerNumber
+        Car.validateId(id)
+        this.id = id
         this.#lenderID = null
     }
     get lenderId(): number | null {
@@ -35,6 +34,12 @@ export class Car{
     }
     get registerNumber(): string {
         return this.#registerNumber
+    }
+    static validateId(id:number):void{
+        if(!(typeof id === "number" && Number.isFinite(id) && id > 0 && Number.isInteger(id)))
+        {
+            throw new Error("ID is not a number!")
+        }
     }
     static validateRegister(register:string ):void{
         if(!(typeof register ==="string" && /^[A-Z]{2,3} [A-Z0-9]{4,5}$/.test(register)))
@@ -58,11 +63,16 @@ export class Car{
             throw new Error("Car is not rented")
         }
     }
-    getCarInfo(): object{ 
+    getCarInfo(): CarInfo{ 
             return {
         brand: this.#brand,
         model: this.#model,
         registerNumber: this.#registerNumber
     }
 }
+}
+export type CarInfo = {
+    brand: string,
+    model: string,
+    registerNumber: string
 }
